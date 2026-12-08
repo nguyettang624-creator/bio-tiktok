@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Bio | Chia sẻ Tut, Trick & Tool</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Bio | Chia sẻ Tut, Trick &amp; Tool</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&amp;display=swap" rel="stylesheet">
   <style>
     :root {
       --bg-grad: linear-gradient(180deg, #ffeef6 0%, #f5e6ff 50%, #e6f0ff 100%);
@@ -165,8 +165,60 @@
       font-weight: 600;
       color: var(--text-sub);
       position: relative;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
       box-shadow: 2px 2px 0 var(--shadow-color);
+      text-align: center;
+    }
+
+    /* 3 nút tròn Facebook, Zalo, Telegram ngay dưới Avatar */
+    .social-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .social-circle-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 2.2px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      box-shadow: 3px 3px 0 var(--shadow-color);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      cursor: pointer;
+    }
+
+    .social-circle-btn svg {
+      width: 22px;
+      height: 22px;
+      fill: #ffffff;
+    }
+
+    .social-circle-btn:hover {
+      transform: translate(-1px, -2px);
+      box-shadow: 4px 5px 0 var(--shadow-color);
+    }
+
+    .social-circle-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 var(--shadow-color);
+    }
+
+    .social-circle-btn.fb {
+      background: #1877f2;
+    }
+
+    .social-circle-btn.zalo {
+      background: #0068ff;
+    }
+
+    .social-circle-btn.tg {
+      background: #24a1de;
     }
 
     .section-title {
@@ -487,17 +539,36 @@
     </div>
 
     <div class="avatar-wrap">
-      <img id="displayAvatar" src="https://api.dicebear.com/9.x/adventurer/svg?seed=Felix&backgroundColor=ffd5dc" alt="Avatar" />
+      <img id="displayAvatar" src="https://raw.githubusercontent.com/nguyettang624-creator/bio-tiktok/main/8a40eb6ab25bd947d3456f10eb387b46.jpg" alt="Avatar">
     </div>
 
     <h1 class="profile-name" id="displayName">Sheepít ✨</h1>
-    <div class="speech-bubble" id="displayBio">Hi! (≧◡≦) ♡ Chia sẻ Tool, Tut & File miễn phí!</div>
+    <div class="speech-bubble" id="displayBio">Hi! (≧◡≦) ♡ Chia sẻ Tool, Tut &amp; File miễn phí!</div>
 
-    <h2 class="section-title" id="displayHeading">Tool & Phím tắt hữu ích! 🌸</h2>
+    <!-- 3 nút tròn Facebook, Zalo, Telegram ngay dưới Avatar -->
+    <div class="social-row" id="socialButtons">
+      <a id="btnFacebook" href="https://www.facebook.com/share/1FQi1oFhun/?mibextid=wwXIfr" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook" class="social-circle-btn fb">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/>
+        </svg>
+      </a>
+      <a id="btnZalo" href="https://zalo.me/0363414714" target="_blank" rel="noopener" aria-label="Zalo" title="Zalo" class="social-circle-btn zalo">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2C6.477 2 2 6.145 2 11.25c0 2.91 1.456 5.505 3.733 7.205-.16 1.242-.68 2.454-1.464 3.413a.45.45 0 0 0 .515.696c1.99-.56 3.84-1.414 5.297-2.444.623.09 1.262.13 1.919.13 5.523 0 10-4.145 10-9.25S17.523 2 12 2zm-1.15 11.65H7.35a.55.55 0 0 1-.445-.88l2.58-3.52H7.65a.55.55 0 1 1 0-1.1h3.05a.55.55 0 0 1 .445.88l-2.58 3.52h2.285a.55.55 0 0 1 0 1.1zm3.45.05a2.35 2.35 0 1 1 0-4.7 2.35 2.35 0 0 1 0 4.7zm0-3.6a1.25 1.25 0 1 0 0 2.5 1.25 1.25 0 0 0 0-2.5zm3.35 3.55a.55.55 0 0 1-.55-.55V8.7a.55.55 0 0 1 1.1 0v4.4a.55.55 0 0 1-.55.55z"/>
+        </svg>
+      </a>
+      <a id="btnTelegram" href="https://t.me/deckquantam208" target="_blank" rel="noopener" aria-label="Telegram" title="Telegram" class="social-circle-btn tg">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M21.944 4.668a1.25 1.25 0 0 0-1.312-.202L2.88 11.313a1.25 1.25 0 0 0 .066 2.36l4.185 1.31 1.606 5.06a1.25 1.25 0 0 0 2.09.515l2.356-2.29 4.53 3.32a1.25 1.25 0 0 0 1.966-.776l2.978-14.23a1.25 1.25 0 0 0-.707-1.453zm-3.69 3.035-8.48 7.64a.75.75 0 0 0-.23.438l-.33 2.536-1.08-3.404a.75.75 0 0 0-.487-.47l-2.82-.883 13.417-5.174z"/>
+        </svg>
+      </a>
+    </div>
+
+    <h2 class="section-title" id="displayHeading">Tool &amp; Phím tắt hữu ích! 🌸</h2>
 
     <div class="links-list" id="linksList"></div>
 
-    <div class="footer-note" id="displayFooter">Kho tool & file cập nhật liên tục ✨</div>
+    <div class="footer-note" id="displayFooter">Kho tool &amp; file cập nhật liên tục ✨</div>
   </div>
 
   <button class="admin-fab" onclick="openAdmin()">⚙️ Quản lý</button>
@@ -506,7 +577,7 @@
   <div class="modal-overlay" id="detailModal" onclick="if(event.target===this) closeModal('detailModal')">
     <div class="modal-box">
       <div class="modal-header">
-        <h3 id="modalTitle">Tiêu đề</h3>
+        <h3 id="modalTitle">🤖 Tool Auto Giải Bài Tập Azota PC</h3>
         <button class="close-btn" onclick="closeModal('detailModal')">✕</button>
       </div>
       <div class="guide-content" id="modalDesc"></div>
@@ -514,7 +585,7 @@
         <pre id="modalCode"></pre>
         <button class="btn-secondary" style="margin-top:8px; padding:7px;" onclick="copyCode()">📋 Sao chép Script / Mã</button>
       </div>
-      <a id="modalLinkBtn" href="#" target="_blank" rel="noopener" class="btn-primary">🚀 Mở Link / Tải File Ngay</a>
+      <a id="modalLinkBtn" href="#" target="_blank" rel="noopener" class="btn-primary" style="display: none;">🚀 Mở Link / Tải File Ngay</a>
     </div>
   </div>
 
@@ -533,7 +604,7 @@
       </div>
 
       <!-- Tab 1: Quản lý các mục -->
-      <div id="tabItems" class="tab-content">
+      <div id="tabItems" class="tab-content" style="display: block;">
         <div id="adminItemsList"></div>
         <hr style="margin: 12px 0; border-style: dashed;">
         <h4 style="font-size:14px; margin-bottom:8px;" id="formModeTitle">➕ Thêm / Sửa mục</h4>
@@ -566,7 +637,7 @@
       </div>
 
       <!-- Tab 2: Hồ sơ -->
-      <div id="tabProfile" class="tab-content" style="display:none;">
+      <div id="tabProfile" class="tab-content" style="display: none;">
         <div class="form-group">
           <label>Tên hiển thị</label>
           <input type="text" id="inputName">
@@ -580,6 +651,18 @@
           <input type="text" id="inputBio">
         </div>
         <div class="form-group">
+          <label>Link Facebook (Nút tròn)</label>
+          <input type="text" id="inputFacebook" placeholder="https://facebook.com/...">
+        </div>
+        <div class="form-group">
+          <label>Link Zalo (Nút tròn)</label>
+          <input type="text" id="inputZalo" placeholder="https://zalo.me/...">
+        </div>
+        <div class="form-group">
+          <label>Link Telegram (Nút tròn)</label>
+          <input type="text" id="inputTelegram" placeholder="https://t.me/...">
+        </div>
+        <div class="form-group">
           <label>Tiêu đề danh sách</label>
           <input type="text" id="inputHeading">
         </div>
@@ -591,7 +674,7 @@
       </div>
 
       <!-- Tab 3: Xuất file -->
-      <div id="tabExport" class="tab-content" style="display:none;">
+      <div id="tabExport" class="tab-content" style="display: none;">
         <p style="font-size:13.5px; line-height:1.5; margin-bottom:10px;">
           Sau khi chỉnh sửa xong link và nội dung, bấm nút dưới đây để tải file <b>index.html</b> mới nhất về máy và tải lên <b>GitHub Pages</b>:
         </p>
@@ -603,65 +686,92 @@
 
   <script id="appDataScript">
     const DEFAULT_DATA = {
-      profile: {
-        name: "Sheepít ✨",
-        avatar: "https://api.dicebear.com/9.x/adventurer/svg?seed=Felix&backgroundColor=ffd5dc",
-        bio: "Hi! (≧◡≦) ♡ Chia sẻ Tool, Tut & File miễn phí!",
-        heading: "Tool & Phím tắt hữu ích! 🌸",
-        footer: "Kho tool & file cập nhật liên tục ✨"
+      "profile": {
+        "name": "Sheepít ✨",
+        "avatar": "https://raw.githubusercontent.com/nguyettang624-creator/bio-tiktok/main/8a40eb6ab25bd947d3456f10eb387b46.jpg",
+        "bio": "Hi! (≧◡≦) ♡ Chia sẻ Tool, Tut & File miễn phí!",
+        "facebook": "https://www.facebook.com/share/1FQi1oFhun/?mibextid=wwXIfr",
+        "zalo": "https://zalo.me/0363414714",
+        "telegram": "https://t.me/deckquantam208",
+        "heading": "Tool & Phím tắt hữu ích! 🌸",
+        "footer": "Kho tool & file cập nhật liên tục ✨"
       },
-      items: [
+      "items": [
         {
-          icon: "🤖",
-          title: "Tool Auto Giải Bài Tập Azota PC",
-          badge: "PC • Extension / Tampermonkey",
-          desc: "Bước 1: Cài đặt tiện ích Tampermonkey trên trình duyệt Chrome / Cốc Cốc.\nBước 2: Bấm nút Tải File bên dưới hoặc copy script tạo script mới.\nBước 3: Nhập API Key Gemini miễn phí và vào bài thi Azota để tool tự động giải.",
-          code: "// Dán mã script Azota của bạn vào mục Quản lý",
-          url: "https://github.com"
+          "icon": "🤖",
+          "title": "Tool Auto Giải Bài Tập Azota PC",
+          "badge": "PC • Extension / Tampermonkey",
+          "desc": "Bước 1: Cài đặt tiện ích Tampermonkey trên trình duyệt Chrome / Cốc Cốc.
+Bước 2: Bấm nút Tải File bên dưới hoặc copy script tạo script mới.
+Bước 3: Nhập API Key Gemini miễn phí và vào bài thi Azota để tool tự động giải.",
+          "code": "",
+          "url": "https://www.mediafire.com/file/m1gka617tgaqlcv/Hong-Quan-Auto-Azota.user.js/file"
         },
         {
-          icon: "💻",
-          title: "Tool Auto Giải Bài Tập Ôn Luyện PC",
-          badge: "PC • Trình duyệt Web",
-          desc: "Bước 1: Cài đặt Tampermonkey trên trình duyệt máy tính.\nBước 2: Tải file script Ôn Luyện PC ở nút bên dưới và bật lên.\nBước 3: Mở trang làm bài Ôn Luyện để sử dụng.",
-          code: "",
-          url: "https://github.com"
+          "icon": "💻",
+          "title": "Tool Auto Giải Bài Tập Ôn Luyện PC",
+          "badge": "PC • Trình duyệt Web",
+          "desc": "Bước 1: Cài đặt Tampermonkey trên trình duyệt máy tính.
+Bước 2: Tải file script Ôn Luyện PC ở nút bên dưới và bật lên.
+Bước 3: Mở trang làm bài Ôn Luyện để sử dụng.",
+          "code": "",
+          "url": "https://github.com"
         },
         {
-          icon: "📱",
-          title: "Tool Auto Giải Bài Tập Ôn Luyện iPhone",
-          badge: "iOS • Safari / Stay",
-          desc: "Bước 1: Tải ứng dụng Stay hoặc Userscripts trên App Store cho iPhone.\nBước 2: Bật quyền mở rộng trong Cài đặt > Safari > Phần mở rộng.\nBước 3: Thêm script từ link bên dưới vào ứng dụng để chạy trên Safari.",
-          code: "",
-          url: "https://github.com"
+          "icon": "📱",
+          "title": "Tool Auto Giải Bài Tập Ôn Luyện iPhone",
+          "badge": "iOS • Safari / Stay",
+          "desc": "Bước 1: Tải ứng dụng Stay hoặc Userscripts trên App Store cho iPhone.
+Bước 2: Bật quyền mở rộng trong Cài đặt > Safari > Phần mở rộng.
+Bước 3: Thêm script từ link bên dưới vào ứng dụng để chạy trên Safari.",
+          "code": "",
+          "url": "https://github.com"
         },
         {
-          icon: "🎁",
-          title: "Nhóm Share Voucher 100K Shopee",
-          badge: "Săn Deal • Mã giảm giá mỗi ngày",
-          desc: "Tham gia nhóm nhận thông báo mã giảm giá 100K, mã Freeship Xtra và các deal hời khung giờ 0H - 12H - 21H hằng ngày hoàn toàn miễn phí!",
-          code: "",
-          url: "https://zalo.me"
+          "icon": "🎁",
+          "title": "Nhóm Share Voucher 100K Shopee",
+          "badge": "Săn Deal • Mã giảm giá mỗi ngày",
+          "desc": "Tham gia nhóm nhận thông báo mã giảm giá 100K, mã Freeship Xtra và các deal hời khung giờ 0H - 12H - 21H hằng ngày hoàn toàn miễn phí!",
+          "code": "",
+          "url": "https://zalo.me"
         },
         {
-          icon: "⚡",
-          title: "Giải Bài tập Bằng Phím Tắt Dola AI",
-          badge: "iOS Shortcut • Chụp màn hình giải nhanh",
-          desc: "Bước 1: Bấm nút bên dưới để thêm Phím tắt Dola AI vào ứng dụng Phím tắt trên iPhone.\nBước 2: Vào Cài đặt > Trợ năng > Cảm ứng > Chạm vào mặt sau (Chạm 2 lần) chọn phím tắt này.\nBước 3: Khi gặp bài tập chỉ cần gõ mặt sau iPhone để AI tự chụp và giải.",
-          code: "",
-          url: "https://www.icloud.com/shortcuts/"
+          "icon": "⚡",
+          "title": "Giải Bài tập Bằng Phím Tắt Dola AI",
+          "badge": "iOS Shortcut • Chụp màn hình giải nhanh",
+          "desc": "Bước 1: Bấm nút bên dưới để thêm Phím tắt Dola AI vào ứng dụng Phím tắt trên iPhone.
+Bước 2: Vào Cài đặt > Trợ năng > Cảm ứng > Chạm vào mặt sau (Chạm 2 lần) chọn phím tắt này.
+Bước 3: Khi gặp bài tập chỉ cần gõ mặt sau iPhone để AI tự chụp và giải.",
+          "code": "",
+          "url": "https://www.icloud.com/shortcuts/"
         }
       ]
     };
 
     let appData = JSON.parse(localStorage.getItem("anime_bio_data_v1")) || JSON.parse(JSON.stringify(DEFAULT_DATA));
 
+    function applySocialLink(el, url) {
+      const clean = (url || "").trim();
+      if (clean) {
+        el.href = clean;
+        el.style.display = "flex";
+      } else {
+        el.removeAttribute("href");
+        el.style.display = "none";
+      }
+    }
+
     function renderApp() {
-      document.getElementById("displayName").textContent = appData.profile.name;
-      document.getElementById("displayAvatar").src = appData.profile.avatar;
-      document.getElementById("displayBio").textContent = appData.profile.bio;
-      document.getElementById("displayHeading").textContent = appData.profile.heading;
-      document.getElementById("displayFooter").textContent = appData.profile.footer;
+      const prof = appData.profile || {};
+      document.getElementById("displayName").textContent = prof.name || "";
+      document.getElementById("displayAvatar").src = prof.avatar || "";
+      document.getElementById("displayBio").textContent = prof.bio || "";
+      document.getElementById("displayHeading").textContent = prof.heading || "";
+      document.getElementById("displayFooter").textContent = prof.footer || "";
+
+      applySocialLink(document.getElementById("btnFacebook"), prof.facebook);
+      applySocialLink(document.getElementById("btnZalo"), prof.zalo);
+      applySocialLink(document.getElementById("btnTelegram"), prof.telegram);
 
       const listEl = document.getElementById("linksList");
       listEl.innerHTML = "";
@@ -687,7 +797,7 @@
       const item = appData.items[idx];
       document.getElementById("modalTitle").textContent = `${item.icon || "✨"} ${item.title}`;
       document.getElementById("modalDesc").textContent = item.desc || "Bấm nút bên dưới để truy cập.";
-      
+
       const codeWrap = document.getElementById("modalCodeWrap");
       if (item.code && item.code.trim() !== "") {
         codeWrap.style.display = "block";
@@ -725,11 +835,15 @@
     /* Admin Functions */
     function openAdmin() {
       renderAdminList();
-      document.getElementById("inputName").value = appData.profile.name;
-      document.getElementById("inputAvatar").value = appData.profile.avatar;
-      document.getElementById("inputBio").value = appData.profile.bio;
-      document.getElementById("inputHeading").value = appData.profile.heading;
-      document.getElementById("inputFooter").value = appData.profile.footer;
+      const prof = appData.profile || {};
+      document.getElementById("inputName").value = prof.name || "";
+      document.getElementById("inputAvatar").value = prof.avatar || "";
+      document.getElementById("inputBio").value = prof.bio || "";
+      document.getElementById("inputFacebook").value = prof.facebook || "";
+      document.getElementById("inputZalo").value = prof.zalo || "";
+      document.getElementById("inputTelegram").value = prof.telegram || "";
+      document.getElementById("inputHeading").value = prof.heading || "";
+      document.getElementById("inputFooter").value = prof.footer || "";
       document.getElementById("adminModal").classList.add("active");
     }
 
@@ -801,11 +915,16 @@
     }
 
     function saveProfile() {
-      appData.profile.name = document.getElementById("inputName").value;
-      appData.profile.avatar = document.getElementById("inputAvatar").value;
-      appData.profile.bio = document.getElementById("inputBio").value;
-      appData.profile.heading = document.getElementById("inputHeading").value;
-      appData.profile.footer = document.getElementById("inputFooter").value;
+      appData.profile = {
+        name: document.getElementById("inputName").value,
+        avatar: document.getElementById("inputAvatar").value,
+        bio: document.getElementById("inputBio").value,
+        facebook: document.getElementById("inputFacebook").value.trim(),
+        zalo: document.getElementById("inputZalo").value.trim(),
+        telegram: document.getElementById("inputTelegram").value.trim(),
+        heading: document.getElementById("inputHeading").value,
+        footer: document.getElementById("inputFooter").value
+      };
       saveStorage();
       renderApp();
       alert("Đã cập nhật hồ sơ!");
@@ -830,10 +949,12 @@
       clonedDoc.querySelector("#adminModal").classList.remove("active");
       const scriptTag = clonedDoc.querySelector("#appDataScript");
       scriptTag.textContent = scriptTag.textContent.replace(
-        /const DEFAULT_DATA = \{[\s\S]*?\n    \};/,
+        /const DEFAULT_DATA = \{[\s\S]*?
+    \};/,
         "const DEFAULT_DATA = " + JSON.stringify(appData, null, 2) + ";"
       );
-      const htmlContent = "<!DOCTYPE html>\n" + clonedDoc.outerHTML;
+      const htmlContent = "<!DOCTYPE html>
+" + clonedDoc.outerHTML;
       const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
