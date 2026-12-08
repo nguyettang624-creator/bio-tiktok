@@ -55,7 +55,6 @@
       transition: background 0.3s ease, color 0.3s ease;
     }
 
-    /* Họa tiết chấm Halftone Manga */
     body::before {
       content: "";
       position: fixed;
@@ -66,7 +65,6 @@
       z-index: 0;
     }
 
-    /* Cánh hoa anh đào rơi */
     .sakura-container {
       position: fixed;
       inset: 0;
@@ -100,7 +98,6 @@
       align-items: center;
     }
 
-    /* Nút đổi Theme góc trên */
     .top-bar {
       width: 100%;
       display: flex;
@@ -126,7 +123,6 @@
       box-shadow: 0 0 0 var(--shadow-color);
     }
 
-    /* Avatar & Profile */
     .avatar-wrap {
       position: relative;
       width: 104px;
@@ -155,7 +151,6 @@
       text-align: center;
     }
 
-    /* Bong bóng thoại Manga */
     .speech-bubble {
       background: var(--card-bg);
       border: 2px solid var(--border-color);
@@ -170,7 +165,6 @@
       text-align: center;
     }
 
-    /* 3 nút tròn Facebook, Zalo, Telegram ngay dưới Avatar */
     .social-row {
       display: flex;
       align-items: center;
@@ -229,7 +223,6 @@
       color: var(--text-main);
     }
 
-    /* Danh sách các nút Link/Tut */
     .links-list {
       width: 100%;
       display: flex;
@@ -311,7 +304,6 @@
       margin-left: 8px;
     }
 
-    /* Footer */
     .footer-note {
       margin-top: 24px;
       font-size: 14px;
@@ -320,7 +312,6 @@
       text-align: center;
     }
 
-    /* Modal chung */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -437,7 +428,6 @@
       color: var(--text-main);
     }
 
-    /* Nút Quản lý nổi góc dưới */
     .admin-fab {
       position: fixed;
       bottom: 18px;
@@ -454,7 +444,6 @@
       cursor: pointer;
     }
 
-    /* Form Admin */
     .tabs {
       display: flex;
       gap: 6px;
@@ -545,7 +534,6 @@
     <h1 class="profile-name" id="displayName">Sheepít ✨</h1>
     <div class="speech-bubble" id="displayBio">Hi! (≧◡≦) ♡ Chia sẻ Tool, Tut &amp; File miễn phí!</div>
 
-    <!-- 3 nút tròn Facebook, Zalo, Telegram ngay dưới Avatar -->
     <div class="social-row" id="socialButtons">
       <a id="btnFacebook" href="https://www.facebook.com/share/1FQi1oFhun/?mibextid=wwXIfr" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook" class="social-circle-btn fb">
         <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -573,7 +561,6 @@
 
   <button class="admin-fab" onclick="openAdmin()">⚙️ Quản lý</button>
 
-  <!-- Modal xem chi tiết Tut/Link -->
   <div class="modal-overlay" id="detailModal" onclick="if(event.target===this) closeModal('detailModal')">
     <div class="modal-box">
       <div class="modal-header">
@@ -589,7 +576,6 @@
     </div>
   </div>
 
-  <!-- Modal Quản lý & Xuất file HTML -->
   <div class="modal-overlay" id="adminModal" onclick="if(event.target===this) closeModal('adminModal')">
     <div class="modal-box">
       <div class="modal-header">
@@ -603,7 +589,6 @@
         <button class="tab-btn" onclick="switchTab('tabExport', this)">Xuất file GitHub</button>
       </div>
 
-      <!-- Tab 1: Quản lý các mục -->
       <div id="tabItems" class="tab-content" style="display: block;">
         <div id="adminItemsList"></div>
         <hr style="margin: 12px 0; border-style: dashed;">
@@ -636,7 +621,6 @@
         <button class="btn-primary" onclick="saveItem()">💾 Lưu mục này</button>
       </div>
 
-      <!-- Tab 2: Hồ sơ -->
       <div id="tabProfile" class="tab-content" style="display: none;">
         <div class="form-group">
           <label>Tên hiển thị</label>
@@ -673,7 +657,6 @@
         <button class="btn-primary" onclick="saveProfile()">💾 Cập nhật hồ sơ</button>
       </div>
 
-      <!-- Tab 3: Xuất file -->
       <div id="tabExport" class="tab-content" style="display: none;">
         <p style="font-size:13.5px; line-height:1.5; margin-bottom:10px;">
           Sau khi chỉnh sửa xong link và nội dung, bấm nút dưới đây để tải file <b>index.html</b> mới nhất về máy và tải lên <b>GitHub Pages</b>:
@@ -748,7 +731,8 @@ Bước 3: Khi gặp bài tập chỉ cần gõ mặt sau iPhone để AI tự c
       ]
     };
 
-    let appData = JSON.parse(localStorage.getItem("anime_bio_data_v1")) || JSON.parse(JSON.stringify(DEFAULT_DATA));
+    const STORAGE_KEY = "anime_bio_data_v2";
+    let appData = JSON.parse(localStorage.getItem(STORAGE_KEY)) || JSON.parse(JSON.stringify(DEFAULT_DATA));
 
     function applySocialLink(el, url) {
       const clean = (url || "").trim();
@@ -832,7 +816,6 @@ Bước 3: Khi gặp bài tập chỉ cần gõ mặt sau iPhone để AI tự c
       document.getElementById("themeToggle").textContent = isDark ? "🌸 Sakura Light" : "🌙 Cyber Night";
     }
 
-    /* Admin Functions */
     function openAdmin() {
       renderAdminList();
       const prof = appData.profile || {};
@@ -931,12 +914,12 @@ Bước 3: Khi gặp bài tập chỉ cần gõ mặt sau iPhone để AI tự c
     }
 
     function saveStorage() {
-      localStorage.setItem("anime_bio_data_v1", JSON.stringify(appData));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
     }
 
     function resetDefault() {
       if (confirm("Khôi phục lại 5 mục mặc định ban đầu?")) {
-        localStorage.removeItem("anime_bio_data_v1");
+        localStorage.removeItem(STORAGE_KEY);
         appData = JSON.parse(JSON.stringify(DEFAULT_DATA));
         renderApp();
         renderAdminList();
@@ -947,6 +930,10 @@ Bước 3: Khi gặp bài tập chỉ cần gõ mặt sau iPhone để AI tự c
       const clonedDoc = document.documentElement.cloneNode(true);
       clonedDoc.querySelector("#detailModal").classList.remove("active");
       clonedDoc.querySelector("#adminModal").classList.remove("active");
+      const listClone = clonedDoc.querySelector("#linksList");
+      if (listClone) listClone.innerHTML = "";
+      const sakuraClone = clonedDoc.querySelector("#sakuraContainer");
+      if (sakuraClone) sakuraClone.innerHTML = "";
       const scriptTag = clonedDoc.querySelector("#appDataScript");
       scriptTag.textContent = scriptTag.textContent.replace(
         /const DEFAULT_DATA = \{[\s\S]*?
@@ -962,9 +949,10 @@ Bước 3: Khi gặp bài tập chỉ cần gõ mặt sau iPhone để AI tự c
       a.click();
     }
 
-    /* Tạo hiệu ứng hoa anh đào rơi */
     function initSakura() {
       const container = document.getElementById("sakuraContainer");
+      if (!container) return;
+      container.innerHTML = "";
       for (let i = 0; i < 16; i++) {
         const petal = document.createElement("div");
         petal.className = "petal";
