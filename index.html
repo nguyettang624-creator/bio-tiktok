@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Bio | Chia sẻ Tut, Trick & Tool</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-grad: linear-gradient(180deg, #ffeef6 0%, #f5e6ff 50%, #e6f0ff 100%);
+      --dot-color: rgba(255, 133, 162, 0.22);
+      --card-bg: rgba(255, 255, 255, 0.88);
+      --border-color: #2d2438;
+      --shadow-color: #ff85a2;
+      --text-main: #2d2438;
+      --text-sub: #6b5b7b;
+      --accent: #ff5d8f;
+      --accent-soft: #ffe0ea;
+      --modal-bg: #fff9fc;
+    }
+
+    body.dark {
+      --bg-grad: linear-gradient(180deg, #161122 0%, #1f1633 50%, #141a2e 100%);
+      --dot-color: rgba(199, 125, 255, 0.15);
+      --card-bg: rgba(34, 26, 51, 0.9);
+      --border-color: #e0aaff;
+      --shadow-color: #9d4edd;
+      --text-main: #f8f0ff;
+      --text-sub: #c8b6d9;
+      --accent: #ff70a6;
+      --accent-soft: #36234d;
+      --modal-bg: #1e1630;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Quicksand', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg-grad);
+      background-attachment: fixed;
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      padding: 24px 16px 90px;
+      position: relative;
+      overflow-x: hidden;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    /* Họa tiết chấm Halftone Manga */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(var(--dot-color) 1.5px, transparent 1.5px);
+      background-size: 18px 18px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Cánh hoa anh đào rơi */
+    .sakura-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .petal {
+      position: absolute;
+      top: -20px;
+      background: linear-gradient(135deg, #ffb3c6, #ff8fab);
+      border-radius: 150% 0 150% 0;
+      opacity: 0.75;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-10vh) rotate(0deg) translateX(0); opacity: 0.85; }
+      50% { transform: translateY(50vh) rotate(180deg) translateX(25px); }
+      100% { transform: translateY(110vh) rotate(360deg) translateX(-20px); opacity: 0; }
+    }
+
+    .container {
+      width: 100%;
+      max-width: 460px;
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Nút đổi Theme góc trên */
+    .top-bar {
+      width: 100%;
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 6px;
+    }
+
+    .theme-btn {
+      background: var(--card-bg);
+      border: 2px solid var(--border-color);
+      box-shadow: 2px 2px 0 var(--shadow-color);
+      color: var(--text-main);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+
+    .theme-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 0 0 0 var(--shadow-color);
+    }
+
+    /* Avatar & Profile */
+    .avatar-wrap {
+      position: relative;
+      width: 104px;
+      height: 104px;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, #ff70a6, #c77dff, #70d6ff);
+      box-shadow: 0 6px 18px rgba(255, 93, 143, 0.35);
+      margin-bottom: 12px;
+    }
+
+    .avatar-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 3px solid #fff;
+      background: #fff;
+    }
+
+    .profile-name {
+      font-size: 23px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      margin-bottom: 6px;
+      text-align: center;
+    }
+
+    /* Bong bóng thoại Manga */
+    .speech-bubble {
+      background: var(--card-bg);
+      border: 2px solid var(--border-color);
+      border-radius: 18px;
+      padding: 6px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-sub);
+      position: relative;
+      margin-bottom: 18px;
+      box-shadow: 2px 2px 0 var(--shadow-color);
+    }
+
+    .section-title {
+      font-size: 19px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      text-align: center;
+      color: var(--text-main);
+    }
+
+    /* Danh sách các nút Link/Tut */
+    .links-list {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .link-card {
+      width: 100%;
+      background: var(--card-bg);
+      border: 2.2px solid var(--border-color);
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      box-shadow: 4px 4px 0 var(--shadow-color);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      text-align: left;
+      position: relative;
+    }
+
+    .link-card:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 5px 5px 0 var(--shadow-color);
+    }
+
+    .link-card:active {
+      transform: translate(3px, 3px);
+      box-shadow: 1px 1px 0 var(--shadow-color);
+    }
+
+    .link-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .link-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border: 1.5px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .link-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .link-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.35;
+    }
+
+    .link-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-top: 2px;
+    }
+
+    .link-arrow {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-sub);
+      margin-left: 8px;
+    }
+
+    /* Footer */
+    .footer-note {
+      margin-top: 24px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-sub);
+      text-align: center;
+    }
+
+    /* Modal chung */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 12, 32, 0.65);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 50;
+      padding: 12px;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 460px;
+      max-height: 86vh;
+      overflow-y: auto;
+      background: var(--modal-bg);
+      border: 2.5px solid var(--border-color);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      animation: slideUp 0.22s ease;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1.5px dashed var(--border-color);
+    }
+
+    .modal-header h3 {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .close-btn {
+      background: var(--accent-soft);
+      border: 1.5px solid var(--border-color);
+      border-radius: 10px;
+      width: 32px;
+      height: 32px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text-main);
+      flex-shrink: 0;
+    }
+
+    .guide-content {
+      font-size: 14.5px;
+      line-height: 1.6;
+      white-space: pre-line;
+      color: var(--text-main);
+      margin-bottom: 14px;
+    }
+
+    .code-box {
+      background: #1a1525;
+      color: #f8f0ff;
+      border: 2px solid var(--border-color);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 14px;
+      position: relative;
+    }
+
+    .code-box pre {
+      font-family: monospace;
+      font-size: 12.5px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-all;
+      max-height: 180px;
+    }
+
+    .btn-primary, .btn-secondary {
+      width: 100%;
+      padding: 12px;
+      border-radius: 14px;
+      border: 2px solid var(--border-color);
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      margin-top: 8px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 3px 3px 0 var(--border-color);
+    }
+
+    .btn-secondary {
+      background: var(--card-bg);
+      color: var(--text-main);
+    }
+
+    /* Nút Quản lý nổi góc dưới */
+    .admin-fab {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 30;
+      background: var(--card-bg);
+      border: 2px solid var(--border-color);
+      box-shadow: 3px 3px 0 var(--shadow-color);
+      color: var(--text-main);
+      padding: 10px 15px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Form Admin */
+    .tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 8px 4px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-color);
+      background: var(--card-bg);
+      color: var(--text-main);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .form-group {
+      margin-bottom: 10px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .form-group input, .form-group textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-color);
+      background: var(--card-bg);
+      color: var(--text-main);
+      font-size: 13.5px;
+    }
+
+    .admin-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 10px;
+      border: 1.5px solid var(--border-color);
+      border-radius: 10px;
+      margin-bottom: 8px;
+      background: var(--card-bg);
+      gap: 8px;
+    }
+
+    .admin-item span {
+      font-size: 13px;
+      font-weight: 700;
+      flex: 1;
+    }
+
+    .mini-btn {
+      padding: 4px 8px;
+      border-radius: 7px;
+      border: 1.5px solid var(--border-color);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      background: var(--accent-soft);
+      color: var(--text-main);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="sakura-container" id="sakuraContainer"></div>
+
+  <div class="container">
+    <div class="top-bar">
+      <button class="theme-btn" id="themeToggle" onclick="toggleTheme()">🌙 Cyber Night</button>
+    </div>
+
+    <div class="avatar-wrap">
+      <img id="displayAvatar" src="https://api.dicebear.com/9.x/adventurer/svg?seed=Felix&backgroundColor=ffd5dc" alt="Avatar" />
+    </div>
+
+    <h1 class="profile-name" id="displayName">Sheepít ✨</h1>
+    <div class="speech-bubble" id="displayBio">Hi! (≧◡≦) ♡ Chia sẻ Tool, Tut & File miễn phí!</div>
+
+    <h2 class="section-title" id="displayHeading">Tool & Phím tắt hữu ích! 🌸</h2>
+
+    <div class="links-list" id="linksList"></div>
+
+    <div class="footer-note" id="displayFooter">Kho tool & file cập nhật liên tục ✨</div>
+  </div>
+
+  <button class="admin-fab" onclick="openAdmin()">⚙️ Quản lý</button>
+
+  <!-- Modal xem chi tiết Tut/Link -->
+  <div class="modal-overlay" id="detailModal" onclick="if(event.target===this) closeModal('detailModal')">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modalTitle">Tiêu đề</h3>
+        <button class="close-btn" onclick="closeModal('detailModal')">✕</button>
+      </div>
+      <div class="guide-content" id="modalDesc"></div>
+      <div class="code-box" id="modalCodeWrap" style="display:none;">
+        <pre id="modalCode"></pre>
+        <button class="btn-secondary" style="margin-top:8px; padding:7px;" onclick="copyCode()">📋 Sao chép Script / Mã</button>
+      </div>
+      <a id="modalLinkBtn" href="#" target="_blank" rel="noopener" class="btn-primary">🚀 Mở Link / Tải File Ngay</a>
+    </div>
+  </div>
+
+  <!-- Modal Quản lý & Xuất file HTML -->
+  <div class="modal-overlay" id="adminModal" onclick="if(event.target===this) closeModal('adminModal')">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>⚙️ Quản lý trang Bio</h3>
+        <button class="close-btn" onclick="closeModal('adminModal')">✕</button>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('tabItems', this)">Danh sách mục</button>
+        <button class="tab-btn" onclick="switchTab('tabProfile', this)">Hồ sơ</button>
+        <button class="tab-btn" onclick="switchTab('tabExport', this)">Xuất file GitHub</button>
+      </div>
+
+      <!-- Tab 1: Quản lý các mục -->
+      <div id="tabItems" class="tab-content">
+        <div id="adminItemsList"></div>
+        <hr style="margin: 12px 0; border-style: dashed;">
+        <h4 style="font-size:14px; margin-bottom:8px;" id="formModeTitle">➕ Thêm / Sửa mục</h4>
+        <input type="hidden" id="editIndex" value="-1">
+        <div class="form-group">
+          <label>Icon (Emoji)</label>
+          <input type="text" id="itemIcon" placeholder="Ví dụ: 🤖, 📱, 🎁">
+        </div>
+        <div class="form-group">
+          <label>Tên hiển thị trên nút</label>
+          <input type="text" id="itemTitle" placeholder="Ví dụ: Tool Auto Giải Bài Tập Azota PC">
+        </div>
+        <div class="form-group">
+          <label>Nhãn phụ (Tag)</label>
+          <input type="text" id="itemBadge" placeholder="Ví dụ: PC • Tampermonkey / Free">
+        </div>
+        <div class="form-group">
+          <label>Hướng dẫn chi tiết (hiện khi bấm vào)</label>
+          <textarea id="itemDesc" rows="3" placeholder="Nhập các bước cài đặt..."></textarea>
+        </div>
+        <div class="form-group">
+          <label>Code / Script / Mã (Để trống nếu không cần)</label>
+          <textarea id="itemCode" rows="3" placeholder="Dán code hoặc prompt vào đây..."></textarea>
+        </div>
+        <div class="form-group">
+          <label>Link tải file / Link nhóm / Link Shortcut</label>
+          <input type="text" id="itemUrl" placeholder="https://...">
+        </div>
+        <button class="btn-primary" onclick="saveItem()">💾 Lưu mục này</button>
+      </div>
+
+      <!-- Tab 2: Hồ sơ -->
+      <div id="tabProfile" class="tab-content" style="display:none;">
+        <div class="form-group">
+          <label>Tên hiển thị</label>
+          <input type="text" id="inputName">
+        </div>
+        <div class="form-group">
+          <label>Link ảnh đại diện (Avatar Anime)</label>
+          <input type="text" id="inputAvatar">
+        </div>
+        <div class="form-group">
+          <label>Lời chào (Bong bóng thoại)</label>
+          <input type="text" id="inputBio">
+        </div>
+        <div class="form-group">
+          <label>Tiêu đề danh sách</label>
+          <input type="text" id="inputHeading">
+        </div>
+        <div class="form-group">
+          <label>Dòng chữ cuối trang</label>
+          <input type="text" id="inputFooter">
+        </div>
+        <button class="btn-primary" onclick="saveProfile()">💾 Cập nhật hồ sơ</button>
+      </div>
+
+      <!-- Tab 3: Xuất file -->
+      <div id="tabExport" class="tab-content" style="display:none;">
+        <p style="font-size:13.5px; line-height:1.5; margin-bottom:10px;">
+          Sau khi chỉnh sửa xong link và nội dung, bấm nút dưới đây để tải file <b>index.html</b> mới nhất về máy và tải lên <b>GitHub Pages</b>:
+        </p>
+        <button class="btn-primary" onclick="exportHTML()">⬇️ Tải về file index.html đã cập nhật</button>
+        <button class="btn-secondary" onclick="resetDefault()">🔄 Khôi phục dữ liệu mặc định</button>
+      </div>
+    </div>
+  </div>
+
+  <script id="appDataScript">
+    const DEFAULT_DATA = {
+      profile: {
+        name: "Sheepít ✨",
+        avatar: "https://api.dicebear.com/9.x/adventurer/svg?seed=Felix&backgroundColor=ffd5dc",
+        bio: "Hi! (≧◡≦) ♡ Chia sẻ Tool, Tut & File miễn phí!",
+        heading: "Tool & Phím tắt hữu ích! 🌸",
+        footer: "Kho tool & file cập nhật liên tục ✨"
+      },
+      items: [
+        {
+          icon: "🤖",
+          title: "Tool Auto Giải Bài Tập Azota PC",
+          badge: "PC • Extension / Tampermonkey",
+          desc: "Bước 1: Cài đặt tiện ích Tampermonkey trên trình duyệt Chrome / Cốc Cốc.\nBước 2: Bấm nút Tải File bên dưới hoặc copy script tạo script mới.\nBước 3: Nhập API Key Gemini miễn phí và vào bài thi Azota để tool tự động giải.",
+          code: "// Dán mã script Azota của bạn vào mục Quản lý",
+          url: "https://github.com"
+        },
+        {
+          icon: "💻",
+          title: "Tool Auto Giải Bài Tập Ôn Luyện PC",
+          badge: "PC • Trình duyệt Web",
+          desc: "Bước 1: Cài đặt Tampermonkey trên trình duyệt máy tính.\nBước 2: Tải file script Ôn Luyện PC ở nút bên dưới và bật lên.\nBước 3: Mở trang làm bài Ôn Luyện để sử dụng.",
+          code: "",
+          url: "https://github.com"
+        },
+        {
+          icon: "📱",
+          title: "Tool Auto Giải Bài Tập Ôn Luyện iPhone",
+          badge: "iOS • Safari / Stay",
+          desc: "Bước 1: Tải ứng dụng Stay hoặc Userscripts trên App Store cho iPhone.\nBước 2: Bật quyền mở rộng trong Cài đặt > Safari > Phần mở rộng.\nBước 3: Thêm script từ link bên dưới vào ứng dụng để chạy trên Safari.",
+          code: "",
+          url: "https://github.com"
+        },
+        {
+          icon: "🎁",
+          title: "Nhóm Share Voucher 100K Shopee",
+          badge: "Săn Deal • Mã giảm giá mỗi ngày",
+          desc: "Tham gia nhóm nhận thông báo mã giảm giá 100K, mã Freeship Xtra và các deal hời khung giờ 0H - 12H - 21H hằng ngày hoàn toàn miễn phí!",
+          code: "",
+          url: "https://zalo.me"
+        },
+        {
+          icon: "⚡",
+          title: "Giải Bài tập Bằng Phím Tắt Dola AI",
+          badge: "iOS Shortcut • Chụp màn hình giải nhanh",
+          desc: "Bước 1: Bấm nút bên dưới để thêm Phím tắt Dola AI vào ứng dụng Phím tắt trên iPhone.\nBước 2: Vào Cài đặt > Trợ năng > Cảm ứng > Chạm vào mặt sau (Chạm 2 lần) chọn phím tắt này.\nBước 3: Khi gặp bài tập chỉ cần gõ mặt sau iPhone để AI tự chụp và giải.",
+          code: "",
+          url: "https://www.icloud.com/shortcuts/"
+        }
+      ]
+    };
+
+    let appData = JSON.parse(localStorage.getItem("anime_bio_data_v1")) || JSON.parse(JSON.stringify(DEFAULT_DATA));
+
+    function renderApp() {
+      document.getElementById("displayName").textContent = appData.profile.name;
+      document.getElementById("displayAvatar").src = appData.profile.avatar;
+      document.getElementById("displayBio").textContent = appData.profile.bio;
+      document.getElementById("displayHeading").textContent = appData.profile.heading;
+      document.getElementById("displayFooter").textContent = appData.profile.footer;
+
+      const listEl = document.getElementById("linksList");
+      listEl.innerHTML = "";
+      appData.items.forEach((item, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "link-card";
+        btn.onclick = () => openDetail(idx);
+        btn.innerHTML = `
+          <div class="link-left">
+            <div class="link-icon">${item.icon || "✨"}</div>
+            <div class="link-text">
+              <div class="link-title">${item.title}</div>
+              ${item.badge ? `<div class="link-badge">${item.badge}</div>` : ""}
+            </div>
+          </div>
+          <div class="link-arrow">›</div>
+        `;
+        listEl.appendChild(btn);
+      });
+    }
+
+    function openDetail(idx) {
+      const item = appData.items[idx];
+      document.getElementById("modalTitle").textContent = `${item.icon || "✨"} ${item.title}`;
+      document.getElementById("modalDesc").textContent = item.desc || "Bấm nút bên dưới để truy cập.";
+      
+      const codeWrap = document.getElementById("modalCodeWrap");
+      if (item.code && item.code.trim() !== "") {
+        codeWrap.style.display = "block";
+        document.getElementById("modalCode").textContent = item.code;
+      } else {
+        codeWrap.style.display = "none";
+      }
+
+      const linkBtn = document.getElementById("modalLinkBtn");
+      if (item.url && item.url.trim() !== "") {
+        linkBtn.style.display = "flex";
+        linkBtn.href = item.url;
+      } else {
+        linkBtn.style.display = "none";
+      }
+
+      document.getElementById("detailModal").classList.add("active");
+    }
+
+    function copyCode() {
+      const code = document.getElementById("modalCode").textContent;
+      navigator.clipboard.writeText(code).then(() => alert("Đã sao chép mã thành công!"));
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("active");
+    }
+
+    function toggleTheme() {
+      document.body.classList.toggle("dark");
+      const isDark = document.body.classList.contains("dark");
+      document.getElementById("themeToggle").textContent = isDark ? "🌸 Sakura Light" : "🌙 Cyber Night";
+    }
+
+    /* Admin Functions */
+    function openAdmin() {
+      renderAdminList();
+      document.getElementById("inputName").value = appData.profile.name;
+      document.getElementById("inputAvatar").value = appData.profile.avatar;
+      document.getElementById("inputBio").value = appData.profile.bio;
+      document.getElementById("inputHeading").value = appData.profile.heading;
+      document.getElementById("inputFooter").value = appData.profile.footer;
+      document.getElementById("adminModal").classList.add("active");
+    }
+
+    function switchTab(tabId, btn) {
+      document.querySelectorAll(".tab-content").forEach(el => el.style.display = "none");
+      document.querySelectorAll(".tab-btn").forEach(el => el.classList.remove("active"));
+      document.getElementById(tabId).style.display = "block";
+      btn.classList.add("active");
+    }
+
+    function renderAdminList() {
+      const container = document.getElementById("adminItemsList");
+      container.innerHTML = "";
+      appData.items.forEach((item, idx) => {
+        const row = document.createElement("div");
+        row.className = "admin-item";
+        row.innerHTML = `
+          <span>${item.icon || "✨"} ${item.title}</span>
+          <button class="mini-btn" onclick="editItem(${idx})">Sửa</button>
+          <button class="mini-btn" onclick="deleteItem(${idx})">Xóa</button>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    function editItem(idx) {
+      const item = appData.items[idx];
+      document.getElementById("editIndex").value = idx;
+      document.getElementById("itemIcon").value = item.icon || "";
+      document.getElementById("itemTitle").value = item.title || "";
+      document.getElementById("itemBadge").value = item.badge || "";
+      document.getElementById("itemDesc").value = item.desc || "";
+      document.getElementById("itemCode").value = item.code || "";
+      document.getElementById("itemUrl").value = item.url || "";
+      document.getElementById("formModeTitle").textContent = "✏️ Đang sửa: " + item.title;
+    }
+
+    function saveItem() {
+      const idx = parseInt(document.getElementById("editIndex").value);
+      const newItem = {
+        icon: document.getElementById("itemIcon").value.trim() || "✨",
+        title: document.getElementById("itemTitle").value.trim(),
+        badge: document.getElementById("itemBadge").value.trim(),
+        desc: document.getElementById("itemDesc").value.trim(),
+        code: document.getElementById("itemCode").value,
+        url: document.getElementById("itemUrl").value.trim()
+      };
+      if (!newItem.title) return alert("Vui lòng nhập tên mục!");
+
+      if (idx >= 0) appData.items[idx] = newItem;
+      else appData.items.push(newItem);
+
+      saveStorage();
+      document.getElementById("editIndex").value = "-1";
+      document.getElementById("formModeTitle").textContent = "➕ Thêm / Sửa mục";
+      ["itemIcon", "itemTitle", "itemBadge", "itemDesc", "itemCode", "itemUrl"].forEach(id => document.getElementById(id).value = "");
+      renderAdminList();
+      renderApp();
+      alert("Đã lưu mục!");
+    }
+
+    function deleteItem(idx) {
+      if (confirm("Xóa mục này?")) {
+        appData.items.splice(idx, 1);
+        saveStorage();
+        renderAdminList();
+        renderApp();
+      }
+    }
+
+    function saveProfile() {
+      appData.profile.name = document.getElementById("inputName").value;
+      appData.profile.avatar = document.getElementById("inputAvatar").value;
+      appData.profile.bio = document.getElementById("inputBio").value;
+      appData.profile.heading = document.getElementById("inputHeading").value;
+      appData.profile.footer = document.getElementById("inputFooter").value;
+      saveStorage();
+      renderApp();
+      alert("Đã cập nhật hồ sơ!");
+    }
+
+    function saveStorage() {
+      localStorage.setItem("anime_bio_data_v1", JSON.stringify(appData));
+    }
+
+    function resetDefault() {
+      if (confirm("Khôi phục lại 5 mục mặc định ban đầu?")) {
+        localStorage.removeItem("anime_bio_data_v1");
+        appData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+        renderApp();
+        renderAdminList();
+      }
+    }
+
+    function exportHTML() {
+      const clonedDoc = document.documentElement.cloneNode(true);
+      clonedDoc.querySelector("#detailModal").classList.remove("active");
+      clonedDoc.querySelector("#adminModal").classList.remove("active");
+      const scriptTag = clonedDoc.querySelector("#appDataScript");
+      scriptTag.textContent = scriptTag.textContent.replace(
+        /const DEFAULT_DATA = \{[\s\S]*?\n    \};/,
+        "const DEFAULT_DATA = " + JSON.stringify(appData, null, 2) + ";"
+      );
+      const htmlContent = "<!DOCTYPE html>\n" + clonedDoc.outerHTML;
+      const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "index.html";
+      a.click();
+    }
+
+    /* Tạo hiệu ứng hoa anh đào rơi */
+    function initSakura() {
+      const container = document.getElementById("sakuraContainer");
+      for (let i = 0; i < 16; i++) {
+        const petal = document.createElement("div");
+        petal.className = "petal";
+        const size = Math.random() * 8 + 7;
+        petal.style.width = size + "px";
+        petal.style.height = size + "px";
+        petal.style.left = Math.random() * 100 + "vw";
+        petal.style.animationDuration = (Math.random() * 6 + 6) + "s";
+        petal.style.animationDelay = (Math.random() * 5) + "s";
+        container.appendChild(petal);
+      }
+    }
+
+    initSakura();
+    renderApp();
+  </script>
+</body>
+</html>
